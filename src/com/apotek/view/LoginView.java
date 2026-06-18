@@ -134,12 +134,13 @@ public class LoginView extends JFrame {
     }
 
     /**
-     * Dipanggil saat login berhasil. Untuk sementara menampilkan pesan;
-     * akan diarahkan ke menu utama setelah fitur menu dibuat.
+     * Dipanggil saat login berhasil: tutup form login lalu buka menu utama.
      */
     private void onLoginSuccess(User user) {
         JOptionPane.showMessageDialog(this,
                 "Selamat datang, " + user.getNamaLengkap() + "!",
                 "Login Berhasil", JOptionPane.INFORMATION_MESSAGE);
+        dispose();
+        new MainView(user).setVisible(true);
     }
 }
