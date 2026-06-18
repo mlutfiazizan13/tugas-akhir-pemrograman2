@@ -89,7 +89,7 @@ public class LoginView extends JFrame {
 
         JButton btnLogin = new JButton("Masuk");
         btnLogin.setBackground(new Color(0x1B7A57));
-        btnLogin.setForeground(Color.WHITE);
+        btnLogin.setForeground(new Color(0x1B7A57));
         btnLogin.setFocusPainted(false);
         btnLogin.addActionListener(e -> doLogin());
 

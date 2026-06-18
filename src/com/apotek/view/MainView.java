@@ -73,7 +73,7 @@ public class MainView extends JFrame {
         JButton button = new JButton(text);
         button.setFont(new Font("SansSerif", Font.PLAIN, 15));
         button.setBackground(new Color(0x2E7D5B));
-        button.setForeground(Color.WHITE);
+        button.setForeground(new Color(0x1B7A57));
         button.setFocusPainted(false);
         return button;
     }

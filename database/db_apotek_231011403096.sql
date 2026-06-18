@@ -4,11 +4,8 @@
 --
 --  Nama   : Muhamad Lutfi Azizan
 --  NIM    : 231011403096
+--  Kelas  : 06TPLE013
 --  Objek  : Apotek - Obat (kode, nama, jenis, stok, harga, kadaluarsa)
---
---  Cara import:
---    mysql -u root -p < database/db_apotek_231011403096.sql
---  atau import melalui phpMyAdmin.
 -- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS db_apotek_231011403096
@@ -38,7 +35,7 @@ INSERT INTO user (username, password, nama_lengkap, nim) VALUES
     ('admin', 'admin123', 'Muhamad Lutfi Azizan', '231011403096');
 
 -- ---------------------------------------------------------------------
---  Tabel kategori : jenis obat (relasi antar-tabel / nilai plus)
+--  Tabel kategori : jenis obat
 -- ---------------------------------------------------------------------
 CREATE TABLE kategori (
     id_kategori   INT AUTO_INCREMENT PRIMARY KEY,
@@ -86,8 +83,3 @@ INSERT INTO obat (kode, nama, id_kategori, stok, harga, kadaluarsa, keterangan) 
     ('OBT011', 'Diapet Kapsul',      3, 90,  10500.00, '2027-02-14', 'Obat diare'),
     ('OBT012', 'Counterpain Salep',  4, 45,  28000.00, '2028-04-18', 'Pereda nyeri otot');
 
--- =====================================================================
---  Verifikasi cepat (opsional):
---    SELECT o.kode, o.nama, k.nama_kategori AS jenis, o.stok, o.harga, o.kadaluarsa
---    FROM obat o JOIN kategori k ON o.id_kategori = k.id_kategori;
--- =====================================================================
