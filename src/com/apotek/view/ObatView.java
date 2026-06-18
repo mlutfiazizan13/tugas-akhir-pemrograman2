@@ -48,6 +48,8 @@ public class ObatView extends JFrame {
     private final JTextField txtKadaluarsa = new JTextField();
     private final JTextField txtKeterangan = new JTextField();
 
+    private final JTextField txtCari = new JTextField(20);
+
     private int selectedId = 0; // 0 = belum ada baris terpilih
 
     private static final String[] COLUMNS = {
@@ -69,13 +71,14 @@ public class ObatView extends JFrame {
         table = new JTable(tableModel);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getTableHeader().setReorderingAllowed(false);
+        table.setAutoCreateRowSorter(true); // klik header kolom untuk mengurutkan
         table.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 fillFormFromSelection();
             }
         });
 
-        add(buildHeader(), BorderLayout.NORTH);
+        add(buildTopPanel(), BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
         add(buildFormPanel(), BorderLayout.SOUTH);
 
@@ -83,14 +86,50 @@ public class ObatView extends JFrame {
         loadData();
     }
 
-    private JLabel buildHeader() {
+    private JPanel buildTopPanel() {
+        JPanel top = new JPanel(new BorderLayout());
+
         JLabel header = new JLabel("  Daftar Obat", JLabel.LEFT);
         header.setOpaque(true);
         header.setBackground(new Color(0x1B7A57));
         header.setForeground(Color.WHITE);
         header.setFont(new Font("SansSerif", Font.BOLD, 16));
         header.setBorder(BorderFactory.createEmptyBorder(10, 8, 10, 8));
-        return header;
+
+        JPanel searchBar = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 6, 6));
+        searchBar.add(new JLabel("Cari (kode / nama):"));
+        searchBar.add(txtCari);
+
+        JButton btnCari = new JButton("Cari");
+        btnCari.addActionListener(e -> doSearch());
+        txtCari.addActionListener(e -> doSearch());
+
+        JButton btnReset = new JButton("Tampilkan Semua");
+        btnReset.addActionListener(e -> {
+            txtCari.setText("");
+            loadData();
+        });
+
+        searchBar.add(btnCari);
+        searchBar.add(btnReset);
+        searchBar.add(new JLabel("  (klik judul kolom untuk mengurutkan)"));
+
+        top.add(header, BorderLayout.NORTH);
+        top.add(searchBar, BorderLayout.SOUTH);
+        return top;
+    }
+
+    private void doSearch() {
+        String keyword = txtCari.getText().trim();
+        if (keyword.isEmpty()) {
+            loadData();
+            return;
+        }
+        try {
+            refreshTable(controller.cariObat(keyword));
+        } catch (SQLException ex) {
+            showDbError(ex);
+        }
     }
 
     private JPanel buildFormPanel() {
@@ -203,7 +242,12 @@ public class ObatView extends JFrame {
     }
 
     private void fillFormFromSelection() {
-        int row = table.getSelectedRow();
+        int viewRow = table.getSelectedRow();
+        if (viewRow < 0) {
+            return;
+        }
+        // Konversi indeks tampilan -> indeks model (karena tabel bisa diurutkan).
+        int row = table.convertRowIndexToModel(viewRow);
         if (row < 0 || row >= tableData.size()) {
             return;
         }

@@ -20,6 +20,10 @@ public class ObatController {
         return obatDAO.findAll();
     }
 
+    public List<Obat> cariObat(String keyword) throws SQLException {
+        return obatDAO.search(keyword);
+    }
+
     public List<Kategori> getAllKategori() throws SQLException {
         return kategoriDAO.findAll();
     }
