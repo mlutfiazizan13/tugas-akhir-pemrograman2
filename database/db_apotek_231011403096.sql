@@ -26,13 +26,12 @@ CREATE TABLE user (
     id           INT AUTO_INCREMENT PRIMARY KEY,
     username     VARCHAR(50)  NOT NULL UNIQUE,
     password     VARCHAR(100) NOT NULL,
-    nama_lengkap VARCHAR(100) NOT NULL,
-    nim          VARCHAR(20)  NOT NULL
+    nama_lengkap VARCHAR(100) NOT NULL
 );
 
--- Akun admin = identitas pemilik aplikasi (memuat NAMA & NIM)
-INSERT INTO user (username, password, nama_lengkap, nim) VALUES
-    ('admin', 'admin123', 'Muhamad Lutfi Azizan', '231011403096');
+-- Akun admin = identitas pemilik aplikasi
+INSERT INTO user (username, password, nama_lengkap) VALUES
+    ('admin', 'admin123', 'Muhamad Lutfi Azizan');
 
 -- ---------------------------------------------------------------------
 --  Tabel kategori : jenis obat

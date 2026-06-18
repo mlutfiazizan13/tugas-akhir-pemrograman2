@@ -9,17 +9,15 @@ public class User {
     private String username;
     private String password;
     private String namaLengkap;
-    private String nim;
 
     public User() {
     }
 
-    public User(int id, String username, String password, String namaLengkap, String nim) {
+    public User(int id, String username, String password, String namaLengkap) {
         this.id = id;
         this.username = username;
         this.password = password;
         this.namaLengkap = namaLengkap;
-        this.nim = nim;
     }
 
     public int getId() {
@@ -52,13 +50,5 @@ public class User {
 
     public void setNamaLengkap(String namaLengkap) {
         this.namaLengkap = namaLengkap;
-    }
-
-    public String getNim() {
-        return nim;
-    }
-
-    public void setNim(String nim) {
-        this.nim = nim;
     }
 }

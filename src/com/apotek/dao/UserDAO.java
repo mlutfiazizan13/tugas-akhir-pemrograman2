@@ -20,7 +20,7 @@ public class UserDAO {
      * @return objek {@link User} bila cocok, atau {@code null} bila tidak ada.
      */
     public User login(String username, String password) throws SQLException {
-        String sql = "SELECT id, username, password, nama_lengkap, nim "
+        String sql = "SELECT id, username, password, nama_lengkap "
                 + "FROM user WHERE username = ? AND password = ?";
 
         try (Connection conn = DBConnection.getConnection();
@@ -35,8 +35,7 @@ public class UserDAO {
                             rs.getInt("id"),
                             rs.getString("username"),
                             rs.getString("password"),
-                            rs.getString("nama_lengkap"),
-                            rs.getString("nim"));
+                            rs.getString("nama_lengkap"));
                 }
             }
         }

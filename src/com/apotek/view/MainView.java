@@ -17,7 +17,7 @@ import java.awt.GridLayout;
 
 /**
  * Menu utama aplikasi. Tampil setelah login berhasil dan menampilkan
- * identitas pengguna (nama &amp; NIM) serta navigasi ke fitur lain.
+ * identitas pengguna (nama) serta navigasi ke fitur lain.
  */
 public class MainView extends JFrame {
 
@@ -46,7 +46,7 @@ public class MainView extends JFrame {
         title.setFont(new Font("SansSerif", Font.BOLD, 18));
 
         JLabel info = new JLabel("Login sebagai: "
-                + user.getNamaLengkap() + " (" + user.getNim() + ")");
+                + user.getNamaLengkap());
         info.setForeground(new Color(0xD7F0E4));
 
         header.add(title, BorderLayout.NORTH);
