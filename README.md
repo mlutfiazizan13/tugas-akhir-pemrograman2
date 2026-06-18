@@ -113,15 +113,6 @@ java -cp "build/classes;lib/mysql-connector-j-8.4.0.jar" com.apotek.Main
 
 ---
 
-## Bukti Orisinalitas
-
-- Nama database memuat NIM: **`db_apotek_231011403096`**.
-- Terdapat data yang memuat **nama & NIM** pemilik (kolom `keterangan` pada obat
-  pertama, dan akun `admin` dengan `nama_lengkap` + `nim`).
-- Berisi **12 data obat** buatan sendiri (minimal 10).
-
----
-
 ## Screenshot
 
 > Letakkan gambar pada `docs/screenshots/` lalu tautkan di sini.
