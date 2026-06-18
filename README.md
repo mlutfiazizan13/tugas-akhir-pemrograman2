@@ -12,7 +12,7 @@ Universitas Pamulang (UNPAM).
 |---|---|
 | **Nama** | Muhamad Lutfi Azizan |
 | **NIM** | 231011403096 |
-| **Objek / Domain** | Apotek — Obat (kode, nama, jenis, stok, harga, kadaluarsa) |
+| **Objek / Domain** | Apotek — Obat (kode, nama, jenis, stok, harga, kedaluwarsa) |
 | **Database** | `db_apotek_231011403096` |
 
 ---
@@ -39,7 +39,7 @@ Universitas Pamulang (UNPAM).
 -  **Validasi input** (tidak boleh kosong, tipe angka/tanggal benar, kode unik)
 -  **Laporan** daftar obat lengkap dengan rekapitulasi dan **fungsi cetak**
 -  **Relasi antar-tabel** (`obat` → `kategori`) sebagai nilai tambah
--  Penyorotan stok menipis & obat mendekati kadaluarsa pada laporan
+-  Penyorotan stok menipis & obat mendekati kedaluwarsa pada laporan
 
 ---
 

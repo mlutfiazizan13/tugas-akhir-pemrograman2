@@ -45,7 +45,7 @@ public class ObatView extends JFrame {
     private final JComboBox<Kategori> cmbKategori = new JComboBox<>();
     private final JTextField txtStok = new JTextField();
     private final JTextField txtHarga = new JTextField();
-    private final JTextField txtKadaluarsa = new JTextField();
+    private final JTextField txtKedaluwarsa = new JTextField();
     private final JTextField txtKeterangan = new JTextField();
 
     private final JTextField txtCari = new JTextField(20);
@@ -53,7 +53,7 @@ public class ObatView extends JFrame {
     private int selectedId = 0; // 0 = belum ada baris terpilih
 
     private static final String[] COLUMNS = {
-            "Kode", "Nama Obat", "Jenis", "Stok", "Harga", "Kadaluarsa", "Keterangan"
+            "Kode", "Nama Obat", "Jenis", "Stok", "Harga", "Kedaluwarsa", "Keterangan"
     };
 
     public ObatView() {
@@ -145,7 +145,7 @@ public class ObatView extends JFrame {
         addField(form, c, 0, 1, "Jenis", cmbKategori);
         addField(form, c, 2, 1, "Stok", txtStok);
         addField(form, c, 0, 2, "Harga", txtHarga);
-        addField(form, c, 2, 2, "Kadaluarsa (yyyy-MM-dd)", txtKadaluarsa);
+        addField(form, c, 2, 2, "Kedaluwarsa (yyyy-MM-dd)", txtKedaluwarsa);
 
         // Keterangan: label di kolom 0, field membentang kolom 1..3
         c.gridx = 0;
@@ -234,7 +234,7 @@ public class ObatView extends JFrame {
                     o.getNamaKategori(),
                     o.getStok(),
                     String.format("%,.0f", o.getHarga()),
-                    o.getKadaluarsa(),
+                    o.getKedaluwarsa(),
                     o.getKeterangan()
             });
         }
@@ -258,7 +258,7 @@ public class ObatView extends JFrame {
         selectKategori(o.getIdKategori());
         txtStok.setText(String.valueOf(o.getStok()));
         txtHarga.setText(String.valueOf(o.getHarga()));
-        txtKadaluarsa.setText(o.getKadaluarsa());
+        txtKedaluwarsa.setText(o.getKedaluwarsa());
         txtKeterangan.setText(o.getKeterangan() == null ? "" : o.getKeterangan());
     }
 
@@ -342,7 +342,7 @@ public class ObatView extends JFrame {
         Kategori kategori = (Kategori) cmbKategori.getSelectedItem();
         String stok = txtStok.getText().trim();
         String harga = txtHarga.getText().trim();
-        String kadaluarsa = txtKadaluarsa.getText().trim();
+        String kedaluwarsa = txtKedaluwarsa.getText().trim();
         String keterangan = txtKeterangan.getText().trim();
 
         if (!Validator.notEmpty(kode)) {
@@ -360,8 +360,8 @@ public class ObatView extends JFrame {
         if (!Validator.isNonNegativeDecimal(harga)) {
             return warn("Harga harus berupa angka >= 0.", txtHarga);
         }
-        if (!Validator.isValidDate(kadaluarsa)) {
-            return warn("Kadaluarsa harus berformat yyyy-MM-dd (mis. 2027-05-31).", txtKadaluarsa);
+        if (!Validator.isValidDate(kedaluwarsa)) {
+            return warn("Kedaluwarsa harus berformat yyyy-MM-dd (mis. 2027-05-31).", txtKedaluwarsa);
         }
 
         try {
@@ -379,7 +379,7 @@ public class ObatView extends JFrame {
         o.setIdKategori(kategori.getIdKategori());
         o.setStok(Integer.parseInt(stok));
         o.setHarga(Double.parseDouble(harga));
-        o.setKadaluarsa(kadaluarsa);
+        o.setKedaluwarsa(kedaluwarsa);
         o.setKeterangan(keterangan.isEmpty() ? null : keterangan);
         return o;
     }
@@ -399,7 +399,7 @@ public class ObatView extends JFrame {
         }
         txtStok.setText("");
         txtHarga.setText("");
-        txtKadaluarsa.setText("");
+        txtKedaluwarsa.setText("");
         txtKeterangan.setText("");
         table.clearSelection();
     }

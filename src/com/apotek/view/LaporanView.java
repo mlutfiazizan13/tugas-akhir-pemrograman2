@@ -27,15 +27,15 @@ import java.util.List;
 
 /**
  * Laporan daftar seluruh obat: menampilkan rekap, menyorot stok menipis dan
- * obat mendekati kadaluarsa, serta menyediakan fungsi cetak.
+ * obat mendekati kedaluwarsa, serta menyediakan fungsi cetak.
  */
 public class LaporanView extends JFrame {
 
     private static final int BATAS_STOK_MENIPIS = 20;
-    private static final long HARI_MENDEKATI_KADALUARSA = 90;
+    private static final long HARI_MENDEKATI_KEDALUWARSA = 90;
 
     private static final String[] COLUMNS = {
-            "Kode", "Nama Obat", "Jenis", "Stok", "Harga", "Kadaluarsa", "Keterangan"
+            "Kode", "Nama Obat", "Jenis", "Stok", "Harga", "Kedaluwarsa", "Keterangan"
     };
 
     private final ObatController controller = new ObatController();
@@ -101,7 +101,7 @@ public class LaporanView extends JFrame {
 
         JLabel legend = new JLabel(
                 "Keterangan warna: merah = stok menipis (< " + BATAS_STOK_MENIPIS
-                + "), kuning = mendekati kadaluarsa (<= " + HARI_MENDEKATI_KADALUARSA + " hari)");
+                + "), kuning = mendekati kedaluwarsa (<= " + HARI_MENDEKATI_KEDALUWARSA + " hari)");
         legend.setForeground(Color.DARK_GRAY);
         legend.setBorder(BorderFactory.createEmptyBorder(4, 8, 6, 8));
 
@@ -127,7 +127,7 @@ public class LaporanView extends JFrame {
         for (Obat o : data) {
             tableModel.addRow(new Object[]{
                     o.getKode(), o.getNama(), o.getNamaKategori(), o.getStok(),
-                    String.format("%,.0f", o.getHarga()), o.getKadaluarsa(), o.getKeterangan()
+                    String.format("%,.0f", o.getHarga()), o.getKedaluwarsa(), o.getKeterangan()
             });
             totalStok += o.getStok();
             totalNilai += o.getStok() * o.getHarga();
@@ -157,17 +157,17 @@ public class LaporanView extends JFrame {
         return o.getStok() < BATAS_STOK_MENIPIS;
     }
 
-    private boolean isMendekatiKadaluarsa(Obat o) {
+    private boolean isMendekatiKedaluwarsa(Obat o) {
         try {
-            LocalDate exp = LocalDate.parse(o.getKadaluarsa());
+            LocalDate exp = LocalDate.parse(o.getKedaluwarsa());
             long sisaHari = java.time.temporal.ChronoUnit.DAYS.between(LocalDate.now(), exp);
-            return sisaHari <= HARI_MENDEKATI_KADALUARSA;
+            return sisaHari <= HARI_MENDEKATI_KEDALUWARSA;
         } catch (DateTimeParseException ex) {
             return false;
         }
     }
 
-    /** Renderer untuk menyorot baris stok menipis / mendekati kadaluarsa. */
+    /** Renderer untuk menyorot baris stok menipis / mendekati kedaluwarsa. */
     private class HighlightRenderer extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable tbl, Object value,
@@ -179,7 +179,7 @@ public class LaporanView extends JFrame {
                 Obat o = data.get(tbl.convertRowIndexToModel(row));
                 if (isStokMenipis(o)) {
                     cell.setBackground(new Color(0xFFD6D6));
-                } else if (isMendekatiKadaluarsa(o)) {
+                } else if (isMendekatiKedaluwarsa(o)) {
                     cell.setBackground(new Color(0xFFF4C2));
                 } else {
                     cell.setBackground(Color.WHITE);

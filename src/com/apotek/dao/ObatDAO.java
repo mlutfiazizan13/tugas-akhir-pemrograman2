@@ -19,7 +19,7 @@ public class ObatDAO {
 
     private static final String SELECT_BASE =
             "SELECT o.id, o.kode, o.nama, o.id_kategori, k.nama_kategori, "
-            + "o.stok, o.harga, o.kadaluarsa, o.keterangan "
+            + "o.stok, o.harga, o.kedaluwarsa, o.keterangan "
             + "FROM obat o JOIN kategori k ON o.id_kategori = k.id_kategori ";
 
     /** Mengambil seluruh data obat (JOIN kategori) terurut berdasarkan kode. */
@@ -62,7 +62,7 @@ public class ObatDAO {
 
     /** Menambah data obat baru. */
     public void insert(Obat o) throws SQLException {
-        String sql = "INSERT INTO obat (kode, nama, id_kategori, stok, harga, kadaluarsa, keterangan) "
+        String sql = "INSERT INTO obat (kode, nama, id_kategori, stok, harga, kedaluwarsa, keterangan) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DBConnection.getConnection();
@@ -76,7 +76,7 @@ public class ObatDAO {
     /** Memperbarui data obat berdasarkan id. */
     public void update(Obat o) throws SQLException {
         String sql = "UPDATE obat SET kode = ?, nama = ?, id_kategori = ?, stok = ?, "
-                + "harga = ?, kadaluarsa = ?, keterangan = ? WHERE id = ?";
+                + "harga = ?, kedaluwarsa = ?, keterangan = ? WHERE id = ?";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -124,7 +124,7 @@ public class ObatDAO {
         ps.setInt(3, o.getIdKategori());
         ps.setInt(4, o.getStok());
         ps.setDouble(5, o.getHarga());
-        ps.setDate(6, Date.valueOf(o.getKadaluarsa()));
+        ps.setDate(6, Date.valueOf(o.getKedaluwarsa()));
         ps.setString(7, o.getKeterangan());
     }
 
@@ -137,7 +137,7 @@ public class ObatDAO {
                 rs.getString("nama_kategori"),
                 rs.getInt("stok"),
                 rs.getDouble("harga"),
-                rs.getDate("kadaluarsa").toString(),
+                rs.getDate("kedaluwarsa").toString(),
                 rs.getString("keterangan"));
     }
 }

@@ -15,14 +15,14 @@ public class Obat {
     private String namaKategori;
     private int stok;
     private double harga;
-    private String kadaluarsa; // format yyyy-MM-dd
+    private String kedaluwarsa; // format yyyy-MM-dd
     private String keterangan;
 
     public Obat() {
     }
 
     public Obat(int id, String kode, String nama, int idKategori, String namaKategori,
-                int stok, double harga, String kadaluarsa, String keterangan) {
+                int stok, double harga, String kedaluwarsa, String keterangan) {
         this.id = id;
         this.kode = kode;
         this.nama = nama;
@@ -30,7 +30,7 @@ public class Obat {
         this.namaKategori = namaKategori;
         this.stok = stok;
         this.harga = harga;
-        this.kadaluarsa = kadaluarsa;
+        this.kedaluwarsa = kedaluwarsa;
         this.keterangan = keterangan;
     }
 
@@ -90,12 +90,12 @@ public class Obat {
         this.harga = harga;
     }
 
-    public String getKadaluarsa() {
-        return kadaluarsa;
+    public String getKedaluwarsa() {
+        return kedaluwarsa;
     }
 
-    public void setKadaluarsa(String kadaluarsa) {
-        this.kadaluarsa = kadaluarsa;
+    public void setKedaluwarsa(String kedaluwarsa) {
+        this.kedaluwarsa = kedaluwarsa;
     }
 
     public String getKeterangan() {

@@ -5,7 +5,7 @@
 --  Nama   : Muhamad Lutfi Azizan
 --  NIM    : 231011403096
 --  Kelas  : 06TPLE013
---  Objek  : Apotek - Obat (kode, nama, jenis, stok, harga, kadaluarsa)
+--  Objek  : Apotek - Obat (kode, nama, jenis, stok, harga, kedaluwarsa)
 -- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS db_apotek_231011403096
@@ -60,7 +60,7 @@ CREATE TABLE obat (
     id_kategori INT          NOT NULL,
     stok        INT          NOT NULL DEFAULT 0,
     harga       DECIMAL(12,2) NOT NULL DEFAULT 0,
-    kadaluarsa  DATE         NOT NULL,
+    kedaluwarsa  DATE         NOT NULL,
     keterangan  VARCHAR(150) DEFAULT NULL,
     CONSTRAINT fk_obat_kategori
         FOREIGN KEY (id_kategori) REFERENCES kategori (id_kategori)
@@ -69,7 +69,7 @@ CREATE TABLE obat (
 
 -- Minimal 10 data buatan sendiri. Baris pertama memuat NAMA & NIM
 -- pemilik aplikasi pada kolom keterangan (bukti orisinalitas).
-INSERT INTO obat (kode, nama, id_kategori, stok, harga, kadaluarsa, keterangan) VALUES
+INSERT INTO obat (kode, nama, id_kategori, stok, harga, kedaluwarsa, keterangan) VALUES
     ('OBT001', 'Paracetamol 500mg', 1, 150, 5000.00,  '2027-05-31', 'Dibuat oleh Muhamad Lutfi Azizan - 231011403096'),
     ('OBT002', 'Amoxicillin 500mg',  3, 80,  12000.00, '2026-11-30', 'Antibiotik, resep dokter'),
     ('OBT003', 'OBH Combi Batuk',    2, 40,  18500.00, '2026-09-15', 'Obat batuk berdahak'),
