@@ -38,6 +38,28 @@ public class ObatDAO {
         return list;
     }
 
+    /**
+     * Mencari obat berdasarkan kata kunci pada kode atau nama (case-insensitive).
+     */
+    public List<Obat> search(String keyword) throws SQLException {
+        String sql = SELECT_BASE + "WHERE o.kode LIKE ? OR o.nama LIKE ? ORDER BY o.kode";
+        List<Obat> list = new ArrayList<>();
+        String like = "%" + keyword + "%";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, like);
+            ps.setString(2, like);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapRow(rs));
+                }
+            }
+        }
+        return list;
+    }
+
     /** Menambah data obat baru. */
     public void insert(Obat o) throws SQLException {
         String sql = "INSERT INTO obat (kode, nama, id_kategori, stok, harga, kadaluarsa, keterangan) "
