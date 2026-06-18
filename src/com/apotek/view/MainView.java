@@ -94,10 +94,7 @@ public class MainView extends JFrame {
     }
 
     private void openObat() {
-        // Akan diarahkan ke ObatView setelah fitur CRUD dibuat.
-        JOptionPane.showMessageDialog(this,
-                "Fitur Kelola Data Obat akan segera tersedia.",
-                "Informasi", JOptionPane.INFORMATION_MESSAGE);
+        new ObatView().setVisible(true);
     }
 
     private void openLaporan() {
