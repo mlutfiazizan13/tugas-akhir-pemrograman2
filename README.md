@@ -33,13 +33,13 @@ Universitas Pamulang (UNPAM).
 
 ## Fitur
 
-- 🔐 **Login** sederhana sebelum menu utama
-- 📋 **CRUD** data obat: **Tambah, Lihat (tabel), Ubah, Hapus**
-- 🔎 **Pencarian** (berdasarkan kode/nama) dan **pengurutan** (klik judul kolom)
-- ✅ **Validasi input** (tidak boleh kosong, tipe angka/tanggal benar, kode unik)
-- 🧾 **Laporan** daftar obat lengkap dengan rekapitulasi dan **fungsi cetak**
-- 🔗 **Relasi antar-tabel** (`obat` → `kategori`) sebagai nilai tambah
-- 🟥 Penyorotan stok menipis & 🟨 obat mendekati kadaluarsa pada laporan
+-  **Login** sederhana sebelum menu utama
+-  **CRUD** data obat: **Tambah, Lihat (tabel), Ubah, Hapus**
+-  **Pencarian** (berdasarkan kode/nama) dan **pengurutan** (klik judul kolom)
+-  **Validasi input** (tidak boleh kosong, tipe angka/tanggal benar, kode unik)
+-  **Laporan** daftar obat lengkap dengan rekapitulasi dan **fungsi cetak**
+-  **Relasi antar-tabel** (`obat` → `kategori`) sebagai nilai tambah
+-  Penyorotan stok menipis & obat mendekati kadaluarsa pada laporan
 
 ---
 
