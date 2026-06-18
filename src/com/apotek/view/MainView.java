@@ -98,10 +98,7 @@ public class MainView extends JFrame {
     }
 
     private void openLaporan() {
-        // Akan diarahkan ke LaporanView setelah fitur laporan dibuat.
-        JOptionPane.showMessageDialog(this,
-                "Fitur Laporan akan segera tersedia.",
-                "Informasi", JOptionPane.INFORMATION_MESSAGE);
+        new LaporanView().setVisible(true);
     }
 
     private void logout() {
